@@ -5,11 +5,13 @@ export interface CounterState {
   theme: ThemeId;
 }
 
-const STORAGE_KEY = "mon_compteur_ui_v2";
+function storageKeyFor(userId: string): string {
+  return `mon_compteur_user_state_${userId}`;
+}
 
-export function loadState(): CounterState {
+export function loadState(userId: string): CounterState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKeyFor(userId));
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<CounterState>;
       const validThemes: ThemeId[] = ["neon", "aurora", "sunset", "minimal"];
@@ -24,9 +26,9 @@ export function loadState(): CounterState {
   return { value: 0, theme: "neon" };
 }
 
-export function saveState(state: CounterState): void {
+export function saveState(userId: string, state: CounterState): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(storageKeyFor(userId), JSON.stringify(state));
   } catch {
     // ignore storage errors
   }
