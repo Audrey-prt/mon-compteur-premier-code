@@ -1,37 +1,55 @@
 body {
-    text-align:center;
-    font-family:Arial, sans-serif;
-    margin-top:100px;
-    transition: background 0.3s, color 0.3s;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    margin-top: 100px;
+    transition: background-color 0.3s, color 0.3s;
 }
-hi {
-    font-size:60px;
-    margin-bottom:30px;
+
+h1 {
+    font-size: 60px;
+    margin-bottom: 30px;
     transition: transform 0.2s;
 }
-hi.active {
+
+h1.active {
     transform: scale(1.2);
 }
+
 button {
-    font-size:20ps;
-    padding:12px 25px;
-    margin:10px;
-    border-radius:8px;
-    cursor:pointer;
-    background-color:hotpink;
-    color:white;
-    transition: transform 0.2s, background 0.3s;
+    font-size: 20px;
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: hotpink;
+    color: white;
+    transition: transform 0.2s, background-color 0.3s, opacity 0.2s;
 }
-button:hover {
+
+button:hover:not(:disabled) {
     transform: scale(1.1);
 }
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
 #btnReset {
     background-color: #f44336;
 }
+
 .dark-mode {
     background-color: #121212;
     color: white;
 }
+
 .dark-mode button {
-    background-color: #333
+    background-color: #333;
 }
