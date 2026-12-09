@@ -1,0 +1,23 @@
+{
+  "name": "mon-compteur-pro",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Revamp moderne de Mon Compteur avec Vite, TypeScript, thèmes néon, authentification locale et analytics",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.3",
+    "lucide": "^0.468.0"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.6.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}
